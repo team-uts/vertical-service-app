@@ -15,6 +15,6 @@ class MembershipQueryRepositoryImpl(
       .innerJoin(membershipJpaEntity.plan)
       .fetchJoin()
       .where(membershipJpaEntity.memberId.eq(memberId))
-      .fetchFirst()
+      .fetchOne()
   }
 }

@@ -11,20 +11,22 @@ class MembershipInfo {
     val roleType: RoleType,
     val planName: String?,
     val code: String?,
+    val transactedAt: ZonedDateTime,
     val eligible: Boolean,
   ) {
     companion object {
       fun of(
         member: Member,
-        membership: Membership,
+        membership: Membership?,
         transactedAt: ZonedDateTime,
       ): MembershipEligibility {
         return MembershipEligibility(
           memberId = member.id,
           roleType = member.roleType,
-          planName = membership.planName,
-          code = membership.planCode,
-          eligible = membership.isEligibleForTransaction(transactedAt),
+          planName = membership?.planName,
+          code = membership?.planCode,
+          transactedAt = transactedAt,
+          eligible = membership?.isEligibleForTransaction(transactedAt) ?: false,
         )
       }
     }

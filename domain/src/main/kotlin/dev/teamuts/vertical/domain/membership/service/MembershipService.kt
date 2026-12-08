@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class MembershipService(private val membershipReaderPort: MembershipReaderPort) {
-  fun getMembershipWithPlan(member: Member): Membership {
-    return membershipReaderPort.retrieveByMemberIdWithPlan(member.id)
+  fun getMembershipOrNullWithPlan(member: Member): Membership? {
+    return membershipReaderPort.retrieveOrNullByMemberIdWithPlan(member.id)
   }
 }

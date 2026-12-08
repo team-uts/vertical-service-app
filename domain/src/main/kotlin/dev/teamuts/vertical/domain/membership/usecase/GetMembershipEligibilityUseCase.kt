@@ -14,7 +14,7 @@ class GetMembershipEligibilityUseCase(
   fun execute(memberId: Long, transactedAt: ZonedDateTime): MembershipInfo.MembershipEligibility {
     val member = memberService.getActivatedMember(memberId)
 
-    val membership = membershipService.getMembershipWithPlan(member)
+    val membership = membershipService.getMembershipOrNullWithPlan(member)
 
     return MembershipInfo.MembershipEligibility.of(
       member = member,

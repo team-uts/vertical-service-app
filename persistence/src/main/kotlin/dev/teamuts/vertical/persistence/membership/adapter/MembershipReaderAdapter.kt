@@ -1,7 +1,5 @@
 package dev.teamuts.vertical.persistence.membership.adapter
 
-import dev.teamuts.shared.data.PersistenceErrorCode
-import dev.teamuts.shared.data.PersistenceException
 import dev.teamuts.shared.domain.annotation.PersistenceAdapter
 import dev.teamuts.vertical.domain.membership.model.Membership
 import dev.teamuts.vertical.domain.membership.port.persistence.MembershipReaderPort
@@ -15,13 +13,8 @@ class MembershipReaderAdapter(
   private val membershipConverter: MembershipConverter,
   private val membershipPlanConverter: MembershipPlanConverter,
 ) : MembershipReaderPort {
-  override fun retrieveByMemberIdWithPlan(memberId: Long): Membership {
-    val entity =
-      membershipRepository.findByMemberIdJoiningPlan(memberId)
-        ?: throw PersistenceException.of(
-          PersistenceErrorCode.NOT_FOUND,
-          "Membership with plan not found for member ID $memberId",
-        )
+  override fun retrieveOrNullByMemberIdWithPlan(memberId: Long): Membership? {
+    val entity = membershipRepository.findByMemberIdJoiningPlan(memberId) ?: return null
 
     val plan = membershipPlanConverter.convertToDomainModel(entity.plan)
 
