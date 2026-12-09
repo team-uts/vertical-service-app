@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@RequestMapping("/v1/membership")
+@RequestMapping("/v1/memberships")
 class MembershipApiController(
   private val getMembershipEligibilityUseCase: GetMembershipEligibilityUseCase,
 ) {
